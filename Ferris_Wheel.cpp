@@ -1,91 +1,89 @@
-/*
-This is the same dawn -- the one in which truth shall rise as falsehood falls.
-By the promise of my Almighty, oppression shall perish, and justice shall prevail.
-
-Free Palestine. Free the Uyghurs. Free the Rohingyas. 
-Free Sudan, Yemen, Iraq, and every land where the blood of the innocent cries out.
-
-They wish to extinguish the light of Allah with their mouths,
-but Allah will perfect His light -- even if the disbelievers hate it.
--- Surah As-Saff (61:8)
-
-And say: "Truth has come and falsehood has vanished.
-Indeed, falsehood is bound to vanish."
--- Surah Al-Isra (17:81)
-
-May Allah's curse be upon the oppressors, the tyrants, and the usurpers of truth.
-May their plans be shattered as were those of Firaun, and their legacy buried like Aad and Thamud.
-
-We stand with our oppressed brothers and sisters -- not with slogans, but with conviction.
-Victory will surely come to those who stand firm upon the Haqq.
-
-"So bear beautiful patience. They see it far off, but We see it near."
--- Surah Al-Ma'arij (70:5-7)
-
-May mankind rise with justice, and may falsehood vanish -- as it is always bound to.
-*/
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
-#define Ajkeo_Mara_Khamu_Bara ios::sync_with_stdio(false); cin.tie(nullptr);
-#define nl '\n'
+
+#define FAST_IO ios::sync_with_stdio(false); cin.tie(nullptr);
+#define THINK_LIKE_JACK_SPARROW FAST_IO
+
+// datatype:
 #define ll long long
-#define ull unsigned long long
 #define flt long double
-#define all(x) (x).begin(), (x).end()
+#define ull unsigned long long
+
+
+// stl:
+#define pll pair<ll, ll>
+#define VEC vector<ll>
+#define MAP map<ll, ll>
+#define SET set<ll>
+#define prque priority_queue<ll>
+#define rprque priority_queue<ll, vector<ll>, greater<ll>> // reverse priority queue
+
+// iteration:
+#define all(x)  (x).begin(), (x).end()
 #define rall(x) (x).rbegin(), (x).rend()
-#define sum(x) accumulate(all(x), 0LL)
-#define maxx(x) *max_element(all(x))
-#define mpi map<int, int>
-#define mps map<string, int>
-#define seti set<int>
-#define que queue<int>
-#define dque deque<int>
-#define prque priority_queue<int>  
-#define aprque priority_queue<int, vector<int>, greater<int>>  
-#define vec vector<ll>
-#define vvec vector<vector<ll>>
+#define sz(x) (ll)(x).size()
+#define rep(i, a, b) for(ll i = (a); i<(b); ++i)
+#define rrep(i, a, b) for(ll i = (a); i>=(b); --i)
+#define each(x, a) for(auto &x: (a))
+
+// functions:
+#define SUM(x) accumulate(all(x), 0LL)
+#define MAX(x) *max_element(all(x))
+#define MIN(x) *min_element(all(x))
+#define string_toupper(s) transform(all(s), s.begin(), ::toupper)
+#define string_tolower(s) transform(all(s), s.begin(), ::tolower)
+
+
+// printing:
+#define nl '\n'
+#define spc " "
 #define yes cout<<"YES\n"
 #define no cout<<"NO\n"
-#define spc " "
-#define rep(i,a,b) for(int i=(a);i<(b);++i)
-#define rrep(i,a,b) for(int i=(a);i>=(b);--i)
-#define each(x,a) for(auto &x : a)
-#define size(x) (int)(x).size()
+#define print(x) cout<<(x)<<'\n'
+
+// debugging: 
+#define dbg(x) cerr<<"[DEBUG] "<<#x<<" = "<<x<<nl
+#define printv(v)                 \
+    do {                          \
+        for (auto &x : (v))       \
+            cerr << x << ' ';     \
+        cerr << '\n';             \
+    } while (0)
+
+// mathematical:
 #define gcd __gcd
-#define lcm(a,b) ((a)/gcd(a,b)*(b))
-#define mod 1000000007//1e9+7
-#define modn(x) (((x)%mod+mod)%mod)
-const int octroi = 1e7; 
-// vector<int> dp(octroi, -1); 
-// bitset<octroi> vc;
+#define lcm(a, b) ((a)/gcd((a), (b))*(b))
+#define modn(x) ((((x)%mod + mod))%mod)
+#define ll_len(n) ((n) > 0 ? (int)floor(log10((long double)(n)) + 1) : 1) 
+constexpr ll INF = 1e18;
+constexpr ll MOD = 1000000007LL;
+template<class T>
+inline T sq(T x) { return x * x; }
 
-void solve(){
-    int n, w; cin>>n>>w;
-    vec v(n);
-    for(auto &vl:v) cin>>vl;
 
-    sort(all(v));
+// [ Why So Serious ]
+void solve() {
+    ll n, x; cin>>n>>x;
+    VEC a(n);
+    for(auto &x: a) cin>>x;
+    sort(all(a));
 
-    int i = 0, j = size(v)-1;
-    ll cn = 0;
-
-    while(i<=j){
-        if((v[i]+v[j])<=w){
-            i++; j--;
-            ++cn;
-        }else if((v[i]+v[j])>w){
-            cn++;
-            j--;
-        }
+    ll ans = 0;
+    ll l, r;
+    for(l = 0, r = n-1; l<r; ) {
+        if(a[l]+a[r] <= x) ++l, --r, ++ans;
+        else --r, ++ans; // (a[l]+a[r] > x)
+        // dbg("hynay?");
     }
-    cout<<cn<<nl;
-
-    
+    if(l==r) ++ans;
+    cout<<ans<<nl;
 }
-signed main(){
-    Ajkeo_Mara_Khamu_Bara
-    // int t; cin>>t; while(t--)
-        solve();
-   
+
+signed main() {
+    THINK_LIKE_JACK_SPARROW
+
+    // int tt; cin>>tt; while(tt--)
+    solve();
+
     return 0;
 }

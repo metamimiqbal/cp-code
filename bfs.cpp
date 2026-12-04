@@ -32,7 +32,7 @@ vector<ll> bfs(vector<vector<ll>>&adj, ll start) {
     return bfsv;
 }
 
-
+k
 void dfs(vector<vector<ll>>&adj, ll node, vector<ll>&visited, vector<ll>&dfsv) {
     dfsv.push_back(node);
     visited[node] = 1;

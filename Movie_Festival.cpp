@@ -1,4 +1,3 @@
-// Activity Selection
 #include<bits/stdc++.h>
 using namespace std;
 
@@ -65,19 +64,17 @@ inline T sq(T x) { return x * x; }
 // [ Why So Serious ]
 void solve() {
     ll n; cin>>n;
-    vector<pair<ll, ll>>v;
+    vector<pair<ll, ll>>vpl;
     rep(i, 0, n) {
-        ll start, end;
-        cin>>start>>end;
-        v.push_back({end, start});
+        ll s, e; cin>>s>>e;
+        vpl.push_back({e, s});
     }
-    sort(all(v));
-    ll ans = 1;
-    ll prevstart = v[0].first;
+    sort(all(vpl));
+    ll e = vpl[0].first, ans = 1;
     rep(i, 1, n) {
-        if(v[i].second >= prevstart) {
-            ++ans;
-            prevstart = v[i].first;
+        if(vpl[i].second >= e) {
+            ans++;
+            e = vpl[i].first;
         }
     }
     cout<<ans<<nl;
