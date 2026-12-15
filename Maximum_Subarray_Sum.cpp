@@ -64,11 +64,16 @@ inline T sq(T x) { return x * x; }
 // [ Why So Serious ]
 void solve() {
     ll n; cin>>n;
-    VEC v(n);
-    rep(i, 0, n) cin>>v[i];
-    VEC pfx(n+1);
-    rep(i, 1, n+1) pfx[i] = pfx[i-1] + v[i-1];
-}
+    VEC a(n);
+    rep(i, 0, n) cin>>a[i];
+    ll dp = a[0];
+    ll ans = dp;
+    rep(i, 1, n) {
+        dp = max(dp+a[i], a[i]);
+        ans = max(dp, ans);
+    }
+    cout<<ans<<nl;
+}   
 
 signed main() {
     THINK_LIKE_JACK_SPARROW

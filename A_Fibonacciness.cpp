@@ -63,13 +63,11 @@ inline T sq(T x) { return x * x; }
 
 // [ Why So Serious ]
 void solve() {
-    VEC v(4);
-    rep(i, 0, 4) cin>>v[i];
+    ll a, b, c, d; cin>>a>>b>>c>>d;
     SET st;
-    st.insert(v[0]+v[1]);
-    st.insert(v[2]-v[1]);
-    st.insert(v[3]-v[2]);
-
+    st.insert(a+b);
+    st.insert(c-b);
+    st.insert(d-c);
     cout<<4-st.size()<<nl;
 }
 
