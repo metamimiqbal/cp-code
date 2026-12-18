@@ -64,17 +64,10 @@ inline T sq(T x) { return x * x; }
 // [ Why So Serious ]
 void solve() {
     ll n; cin>>n;
-    // ll xoring = 0;
-    // rep(i, 0, n) {
-    //     // if(i == 4) continue;
-    //     xoring ^= i;
-    //     cout<<i<<spc<<xoring<<nl;
-    // }
-
     ll r = n%4;
-    if(n == 1 || r == 0) cout<<1<<nl;
-    else if(r == 3) cout<<0<<nl;
-    else cout<<2<<nl;
+    if(r == 3) cout<<0<<nl;
+    else if(n==1 || r == 0) cout<<1<<nl;
+    else if(r == 1 || r == 2) cout<<2<<nl;
 }
 
 signed main() {

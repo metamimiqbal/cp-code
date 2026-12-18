@@ -100,3 +100,65 @@ ll toDecimal(const string &s) {
 // n & (n - 1)           // Remove lowest set bit
 // n & -n                // Extract lowest set bit
 // n > 0 && !(n & (n-1)) // Check power of two
+
+
+
+
+
+# Graph:
+
+## BFS: Level by Level Traversing with FIFO (QUEUE)
+vector<ll> bfs(vector<vector<ll>>&adj, ll start) {
+    vector<ll>visited(10, 0);
+    queue<ll>que;
+    que.push(start);
+    visited[start] = 1;
+    vector<ll>bfsv;
+    while(!que.empty()) {
+        ll node = que.front();
+        que.pop();
+        
+        bfsv.push_back(node);
+        for(auto u: adj[node]) {
+            if(!visited[u]) {
+                que.push(u);
+                visited[u] = 1;
+            }
+        }
+    }
+    return bfsv;
+}
+
+int main() {
+    vector<vector<ll>>adj{
+        {}, {2, 6}, {1, 3, 4}, {2}, {2, 5}, {4, 8}, {1, 7, 9}, {6, 8}, {5, 7}, {6}
+    };
+
+    VEC ans = bfs(adj, 1);
+    for(auto x: ans) cout<<x<<" ";
+    cout<<endl;
+}​​
+
+
+## DFS: Defth wise recursive Traversing:
+void dfs(vector<vector<ll>>&adj, ll node, vector<ll>&visited, vector<ll>&dfsv) {
+    dfsv.push_back(node);
+    visited[node] = 1;
+    for(auto neighbor: adj[node]) {
+        if(!visited[neighbor]) {
+            dfs(adj, neighbor, visited, dfsv);
+        }
+    }
+}
+
+int main() {
+    vector<vector<ll>>adj{
+        {}, {2, 6}, {1, 3, 4}, {2}, {2, 5}, {4, 8}, {1, 7, 9}, {6, 8}, {5, 7}, {6}
+    };
+
+    vector<ll>visited(9, 0);
+    vector<ll>dfsv;
+    dfs(adj, 1, visited, dfsv);
+    for(auto x: dfsv) cout<<x<<" ";
+    cout<<endl<<endl;
+}
