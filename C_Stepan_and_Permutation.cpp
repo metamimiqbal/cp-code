@@ -60,19 +60,18 @@ constexpr ll MOD = 1000000007LL;
 template<class T>
 inline T sq(T x) { return x * x; }
 
-
+    
 // [ Why So Serious ]
 void solve() {
     ll n, x, y; cin>>n>>x>>y;
-    ll g = gcd(x , y);
-    bool ck = true;
+    VEC v(n+1);
+    ll g = gcd(x, y);
+    bool ans = true;
     rep(i, 1, n+1) {
-        ll x; cin>>x;
-        if((x-i)%g != 0) {
-            ck = false;
-        }
+        cin>>v[i];
+        if((v[i]-i)%g != 0) ans = false;
     }
-    if(ck) yes;
+    if(ans) yes;
     else no;
 }
 

@@ -60,36 +60,28 @@ constexpr ll MOD = 1000000007LL;
 template<class T>
 inline T sq(T x) { return x * x; }
 
-vector<string>grid;
 vector<vector<bool>>vis;
+vector<string>v;
 
-ll dr[] = {1, -1, 0, 0};
-ll dc[] = {0, 0, 1, -1};
-
-// void dfs(ll r, ll c) {
-//     vis[r][c] = true;
-//     rep(i, 0, 4) {
-//         ll nr = r + dr[i], nc = c + dc[i];
-//         if(nr >= 0 and nr < (ll)grid.size() and nc >= 0 and nc < (ll)grid[0].size()) {
-//             if(!vis[nr][nc] and grid[nr][nc] == '.') dfs(nr, nc);
-//         }
-//     }
-// }
+ll dr[] = {-1, 1, 0, 0};
+ll dc[] = {0, 0, -1, 1};
 
 void bfs(ll rr, ll cc) {
-    vis[rr][cc] = true;
     queue<pair<ll, ll>>q;
     q.push({rr, cc});
+    vis[rr][cc] = true;
+
     while(!q.empty()) {
         auto [r, c] = q.front();
         q.pop();
+
         rep(i, 0, 4) {
-            ll nr = r + dr[i], nc = c + dc[i];
-            if(nr >= 0 and nr < (ll)grid.size() and nc >= 0 and nc < (ll)grid[0].size()) {
-                if(!vis[nr][nc] and grid[nr][nc] == '.') {
-                    q.push({nr, nc});
-                    vis[nr][nc] = true;
-                }
+            ll nr = r + dr[i];
+            ll nc = c + dc[i];
+
+            if(nr >= 0 and nr < (ll)v.size() and nc >= 0 and nc < (ll)v[0].size() and !vis[nr][nc] and v[nr][nc] == '.') {
+                vis[nr][nc] = true;
+                q.push({nr, nc});
             }
         }
     }
@@ -99,20 +91,21 @@ void bfs(ll rr, ll cc) {
 // [ Why So Serious ]
 void solve() {
     ll n, m; cin>>n>>m;
-    grid.resize(n);
-    for(auto &c: grid) cin>>c;
+    v.resize(n);
     vis.assign(n, vector<bool>(m, false));
-
-    ll rooms = 0;
+    for(auto &x: v) {
+        cin>>x;
+    }
+    ll a = 0;
     rep(i, 0, n) {
         rep(j, 0, m) {
-            if(grid[i][j] == '.' and !vis[i][j]) {
+            if(!vis[i][j] and v[i][j]=='.') {
                 bfs(i, j);
-                ++rooms;
+                ++a;
             }
         }
     }
-    cout<<rooms<<nl;
+    cout<<a<<nl;
 }
 
 signed main() {

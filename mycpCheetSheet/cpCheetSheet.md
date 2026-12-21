@@ -37,7 +37,8 @@ rep(i, 1, n+1) {
 
 
 # BigMod:
-// my bigmod with my mental model:
+// my bigmod with my mental model: 
+// for (a^b)%c:
 long long bigmod(long long a, long long b, long long c) {
     if (c == 1) return 0;          // Anything mod 1 is 0
     long long res = 1;
@@ -69,7 +70,8 @@ void solve() {
 
 
 # all 'bout bit manipulation
-// Decimal to binary (13 -> "1101")
+
+## Decimal to binary (13 -> "1101")
 string toBinary(ll n) {
     if (n == 0) return "0";
     string s;
@@ -81,13 +83,14 @@ string toBinary(ll n) {
     return s;
 }
 
-// Binary to decimal ("1101" -> 13)
+
+## Binary to decimal ("1101" -> 13)
 ll toDecimal(const string &s) {
     return stoll(s, nullptr, 2);
 }
 
 
-// some bit manipulation operations:
+## some bit manipulation operations:
 // Fixed-length binary (13 -> "00001101")
 // string s = bitset<8>(13).to_string();
 
@@ -107,7 +110,7 @@ ll toDecimal(const string &s) {
 
 # Graph:
 
-## BFS: Level by Level Traversing with FIFO (QUEUE)
+## BFS: Level by Level Traversing with FIFO (QUEUE): [GRAPH BFS]
 vector<ll> bfs(vector<vector<ll>>&adj, ll start) {
     vector<ll>visited(10, 0);
     queue<ll>que;
@@ -140,7 +143,8 @@ int main() {
 }​​
 
 
-## DFS: Defth wise recursive Traversing:
+
+## DFS: Defth wise recursive Traversing: [GRAPH DFS]
 void dfs(vector<vector<ll>>&adj, ll node, vector<ll>&visited, vector<ll>&dfsv) {
     dfsv.push_back(node);
     visited[node] = 1;
@@ -161,4 +165,91 @@ int main() {
     dfs(adj, 1, visited, dfsv);
     for(auto x: dfsv) cout<<x<<" ";
     cout<<endl<<endl;
+}
+
+
+
+## bfs another version:
+### flood-filling the matrix version bfs: [GRID BFS]
+ll dr[] = {-1, 1, 0, 0};
+ll dc[] = {0, 0, -1, 1};
+
+void bfs(ll rr, ll cc) {
+    queue<pair<ll, ll>>q;
+    q.push({rr, cc});
+    vis[rr][cc] = true;
+
+    while(!q.empty()) {
+        auto [r, c] = q.front();
+        q.pop();
+
+        rep(i, 0, 4) {
+            ll nr = r + dr[i];
+            ll nc = c + dc[i];
+
+            if(nr >= 0 and nr < (ll)v.size() and nc >= 0 and nc < (ll)v[0].size() and !vis[nr][nc] and v[nr][nc] == '.') {
+                vis[nr][nc] = true;
+                q.push({nr, nc});
+            }
+        }
+    }
+}
+
+
+
+## bfs another version:
+### flood-filling the matrix version bfs: [GRID DFS]
+ll dr[] = {1, -1, 0, 0};
+ll dc[] = {0, 0, 1, -1};
+
+
+void dfs(ll r, ll c) {
+   vis[r][c] = true;
+   rep(i, 0, 4) {
+       ll nr = r + dr[i], nc = c + dc[i];
+       if(nr >= 0 and nr < (ll)grid.size() and nc >= 0 and nc < (ll)grid[0].size()) {
+           if(!vis[nr][nc] and grid[nr][nc] == '.') dfs(nr, nc);
+       }
+   }
+}
+// [ Why So Serious ]
+void solve() {
+   ll n, m; cin>>n>>m;
+   grid.resize(n);
+   for(auto &c: grid) cin>>c;
+   vis.assign(n, vector<bool>(m, false));
+
+
+   ll rooms = 0;
+   rep(i, 0, n) {
+       rep(j, 0, m) {
+           if(grid[i][j] == '.' and !vis[i][j]) {
+               dfs(i, j);
+               ++rooms;
+           }
+       }
+   }
+   cout<<rooms<<nl;
+}
+
+
+
+
+
+
+# Modular Arithmetic:
+
+## Some Mod operations for big number:
+// const ll M = 1e9 + 7;
+const ll M = 998244353;
+ll mod(ll x){
+    return (x % M + M) % M;
+}
+
+ll add(ll a, ll b){
+    return mod(mod(a) + mod(b));
+}
+
+ll mul(ll a, ll b){
+    return mod(mod(a) * mod(b));
 }

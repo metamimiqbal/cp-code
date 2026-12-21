@@ -64,21 +64,22 @@ inline T sq(T x) { return x * x; }
 // [ Why So Serious ]
 void solve() {
     ll n; cin>>n;
-    VEC a(n);
-    each(x, a) cin>>x;
-    sort(all(a));
+    VEC v(n+1);
+    rep(i, 1, n+1) cin>>v[i];
+    sort(all(v));
+    ll b=0, r = v[(n+1)/2];
 
-    ll x = a[n/2];
-    ll ans = 0;
-    for(auto elem: a) ans += abs(elem - x);
-    cout<<ans<<nl;
+    rep(i, 1, n+1) {
+        b += abs(r-v[i]);
+    }
 
+    cout<<b<<nl; 
 }
 
 signed main() {
     THINK_LIKE_JACK_SPARROW
 
-    //int tt; cin>>tt; while(tt--)
+    // int tt; cin>>tt; while(tt--)
     solve();
 
     return 0;

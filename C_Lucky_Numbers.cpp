@@ -64,13 +64,13 @@ inline T sq(T x) { return x * x; }
 // [ Why So Serious ]
 void solve() {
     ll n; cin>>n;
-    cout<<(1ll<<(n+1))-2<<nl;
+    cout<<((ll)1<<(n+1))-2<<nl;
 }
 
 signed main() {
     THINK_LIKE_JACK_SPARROW
 
-    //int tt; cin>>tt; while(tt--)
+    // int tt; cin>>tt; while(tt--)
     solve();
 
     return 0;

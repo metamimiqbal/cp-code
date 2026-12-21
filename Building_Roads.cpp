@@ -56,40 +56,54 @@ using namespace std;
 #define modn(x) ((((x)%mod + mod))%mod)
 #define ll_len(n) ((n) > 0 ? (int)floor(log10((long double)(n)) + 1) : 1) 
 constexpr ll INF = 1e18;
-constexpr ll MOD = 100006LL;
+constexpr ll MOD = 1000000007LL;
 template<class T>
 inline T sq(T x) { return x * x; }
 
-ll n, m;
-vector<vector<ll>>graph(MOD);
-vector<bool>visited(MOD, false);
+vector<bool>vis;
 
-void dfs(ll start) {
-    visited[start] = true;
-    for(auto neigbor: graph[start]) {
-        if(!visited[neigbor]) dfs(neigbor);
+vector<ll> bfs(vector<vector<ll>>&adj, ll start) {
+    queue<ll>que;
+    que.push(start);
+    vis[start] = 1;
+    vector<ll>bfsv;
+    while(!que.empty()) {
+        ll node = que.front();
+        que.pop();
+        
+        bfsv.push_back(node);
+        for(auto u: adj[node]) {
+            if(!vis[u]) {
+                que.push(u);
+                vis[u] = 1;
+            }
+        }
     }
+    return bfsv;
 }
 
 
 // [ Why So Serious ]
 void solve() {
-    cin>>n>>m;
-    rep(i, 0, m) {
-        ll node1, node2;
-        cin>>node1>>node2;
-        graph[node1].push_back(node2);
-        graph[node2].push_back(node1);
+    ll n, m; cin>>n>>m;
+    vector<vector<ll>>adj(n+1);
+    ll mm = m;
+    vis.assign(n+1, false);
+    while(mm--) {
+        ll a, b; cin>>a>>b;
+        adj[a].push_back(b);
+        adj[b].push_back(a);
     }
-    VEC ans;
+    vector<ll>ans;
     rep(i, 1, n+1) {
-        if(!visited[i]) {
+        if(!vis[i]) {
+            bfs(adj, i);
             ans.push_back(i);
-            dfs(i);
         }
     }
-    cout<<ans.size()-1<<nl;
-    rep(i, 0, sz(ans)-1) {
+
+    cout<<sz(ans)-1<<nl;
+    rep(i, 0, (ll)ans.size()-1) {
         cout<<ans[i]<<spc<<ans[i+1]<<nl;
     }
 }
@@ -97,7 +111,7 @@ void solve() {
 signed main() {
     THINK_LIKE_JACK_SPARROW
 
-    // int t; cin>>t; while(t--)
+    //int tt; cin>>tt; while(tt--)
     solve();
 
     return 0;

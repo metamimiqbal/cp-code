@@ -53,7 +53,7 @@ using namespace std;
 // mathematical:
 #define gcd __gcd
 #define lcm(a, b) ((a)/gcd((a), (b))*(b))
-#define modn(x) ((((x)%mod + mod))%mod)
+#define modn(x) ((((x)%mod + mo d))%mod)
 #define ll_len(n) ((n) > 0 ? (int)floor(log10((long double)(n)) + 1) : 1) 
 constexpr ll INF = 1e18;
 constexpr ll MOD = 1000000007LL;
@@ -69,6 +69,10 @@ void solve() {
     while(baki > 0) {
         ans++;
         baki = n - ans;
+        ll nn = n - 5*ans;
+        rep(i, 0, baki) {
+            if()
+        }
     }
 }
 
